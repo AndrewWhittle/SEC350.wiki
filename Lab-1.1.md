@@ -14,8 +14,10 @@
 * `set interfaces ethernet ethX address IPADDRESS/MASK`: _vyOS_ sets an IP address and mask to an interface
 * `set protocols static route 0.0.0.0/net-hop IPADDRESS`: _vyOS_ establish a default gateway
 * `set system name-server IPADDRESS`: _vyOS_ sets DNS server
+* `set nat source rule 10 /description description/outbound-interface ethX/source address IPADDRESS/MASK/translation address masquerade`: four different commands for rule 10, in order, sets description, set an outbound interface, sets the source address, idk what masquerade does
 ### Notes
 * First computer set up was rw01. rw01 is a linux system based upon ubuntu. This will be used to test our firewall defenses. Located on WAN network
 * Second computer was fw01. fw01 uses vyOS, a cosoe based network appliance. 'a favorite among networking and security professionals'. it will act as our router, firewall is for another class. fw01 has three network interfaces, WAN, DMZ, LAN. It should provide routing and NAT to the clients on the three networks
 ** vyOS uses the command `configure` to enter a configuration console where you can input commands that must then be committed, `commit' and saved, `save`(think github). to setup the three newtoks, they must be established as interfaces. We use `set protocols static route 0.0.0.0/net-hop 10.0.17.2` and `set system name-server 10.0.17.2` to set the default gateway and DNS server to the SEC-350 gateway firewall at 10.0.17.2.
-* Then we configure web01, a CentOS web server. It will be located within the DMZ network 
+* Then we configure web01, a CentOS web server. It will be located within the DMZ network. Because of this the gateway and DNS server will be the DMZ interface on fw01 aka 172.16.50.2
+* fw01 then needs to be configured NAT and DNS forwarding. To do this we give rule 10 a description of NAT FROM DMZ to WAN, which will remind us in the future. AN outbound interface is set, a source address, and translation address. Then DNS forwarding needs to be established.
