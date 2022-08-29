@@ -1,1 +1,1 @@
-## Lab 1
+## [Lab 1](https://github.com/AndrewWhittle/SEC350/wiki/Lab-1.1)
