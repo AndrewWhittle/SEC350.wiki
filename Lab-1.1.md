@@ -1,1 +1,21 @@
 ## Configuring VM's + Routing and DMZ
+* To access vcenter use [https://vcenter02.cyber.local](https://vcenter02.cyber.local)
+### Important Commands
+* `adduser USER`: creates a new user
+* `passwd USER`: changes password for user
+* `usermod -aG wheel USER`: _Centos_ grants user sudo privledges
+* `nmtui`: _Centos_ opens network configuration menu
+* `ip a`: displays address on a device
+* `hostnamectl set-hostname HOSTNAME`: _xubuntu_ sets hostname
+* `set system host-name HOSTNAME`: _vyOS_ sets hostname
+* `show interfaces`: _vyOS_ displays interfaces
+* `delete interfaces ethernet ethX address DHCP`: _vyOS_ deletes dhcp from an interface
+* `set interfaces ethernet ethX description DESCRIPTION`:  _vyOS_ creates a description for an interface
+* `set interfaces ethernet ethX address IPADDRESS/MASK`: _vyOS_ sets an IP address and mask to an interface
+* `set protocols static route 0.0.0.0/net-hop IPADDRESS`: _vyOS_ establish a default gateway
+* `set system name-server IPADDRESS`: _vyOS_ sets DNS server
+### Notes
+* First computer set up was rw01. rw01 is a linux system based upon ubuntu. This will be used to test our firewall defenses. Located on WAN network
+* Second computer was fw01. fw01 uses vyOS, a cosoe based network appliance. 'a favorite among networking and security professionals'. it will act as our router, firewall is for another class. fw01 has three network interfaces, WAN, DMZ, LAN. It should provide routing and NAT to the clients on the three networks
+** vyOS uses the command `configure` to enter a configuration console where you can input commands that must then be committed, `commit' and saved, `save`(think github). to setup the three newtoks, they must be established as interfaces. We use `set protocols static route 0.0.0.0/net-hop 10.0.17.2` and `set system name-server 10.0.17.2` to set the default gateway and DNS server to the SEC-350 gateway firewall at 10.0.17.2.
+* Then we configure web01, a CentOS web server. It will be located within the DMZ network 
