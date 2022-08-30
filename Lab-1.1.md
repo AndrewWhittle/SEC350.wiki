@@ -1,5 +1,10 @@
 ## Configuring VM's + Routing and DMZ
 * To access vcenter use [https://vcenter02.cyber.local](https://vcenter02.cyber.local)
+### Computers
+* rw01:
+* fw01:
+* web01:
+* log01:
 ### Important Commands
 * `adduser USER`: creates a new user
 * `passwd USER`: changes password for user
