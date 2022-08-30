@@ -23,4 +23,4 @@
 * Then we configure web01, a CentOS web server. It will be located within the DMZ network. Because of this the gateway and DNS server will be the DMZ interface on fw01 aka 172.16.50.2
 * fw01 then needs to be configured NAT and DNS forwarding. To do this we give rule 10 a description of NAT FROM DMZ to WAN, which will remind us in the future. AN outbound interface is set, a source address, and translation address. Then DNS forwarding needs to be established. We use the `set service DNS forwarding` to set a listen address and allow from address.
 * log01 is next and is going to be on a segmented part of the network. However, for its initial setup,. it must be on the DMZ network
-* then we configure httpd on web01. we do this be [installing](https://www.digitalocean.com/community/tutorials/how-to-install-the-apache-web-server-on-centos-7) httpd and then starting it
+* then we configure httpd on web01. we do this be [installing](https://www.digitalocean.com/community/tutorials/how-to-install-the-apache-web-server-on-centos-7) httpd and then starting it. Dont forget to configure the firewall by adding ports 80, 443 TCP or services HTTP, HTTPS
