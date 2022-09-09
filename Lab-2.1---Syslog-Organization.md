@@ -1,7 +1,7 @@
 # New Systems
 * mgmt01: xubuntu
 # Commands
-* `ls -lR --color /var/log/remote-syslog/': begin loggin on a location.
+* `ls -lR --color /var/log/remote-syslog/`: begin loggin on a location.
 # Notes
 * We're gonna start off this one by setting up mgmt01. Its an xubuntu system that we will use to simplify remote management. This will allow us to copy paste to our internal system including vyos. mgm01 will be placed on our LAN and given an IP, administrative user and [chrome remote desktop](https://drive.google.com/file/d/1ZARElhYJCxz4RzmMm5wVCmv82wpvYjz4/view). DON'T forget DNS. This should allow use a chrome remote desktop on mgmt01 to ssh into log01.
 * Because our logs are currently stored onto log01, which is less than ideal, we will be storing them in a directory. On log01 go to /etc/rsyslog.conf and recommend the lines ModLoad imudp through InputTCPServerRun. We then move to /etc/rsyslog.d/ and `wget` [syslog config file](https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf) on log01. The file should be saved in the correct location. The config file itself will create and name files based upon hostname, date and process name. Dont forget to restart syslog! You can then use the logger to web 01. A file in /var/log/remote-syslog/COMPUTERNAME/DATE.log should appear. This can be `cat` to examine the contents.
